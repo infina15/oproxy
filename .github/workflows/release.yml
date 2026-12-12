@@ -10,6 +10,8 @@ jobs:
   release:
     uses: autumn-library/workflows/.github/workflows/release.yml@main
     with:
+      oscript_version: '2.2.1'
+      dotnet_version: '8.0.x'
       package_mask: "oproxy-*.ospx"
     secrets:
       PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}

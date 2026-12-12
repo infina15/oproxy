@@ -1,16 +1,16 @@
-name: Тестирование
+﻿name: Тестирование
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        oscript_version: ['default']
     uses: autumn-library/workflows/.github/workflows/test.yml@main
     with:
-      oscript_version: ${{ matrix.oscript_version }}
+      os_versions: '["windows-latest", "ubuntu-latest"]'
+      oscript_version: '2.2.1'
+      dotnet_version: '8.0.x'
+      build_package: true
+      test_script_path: ./tasks/test-ci.os
